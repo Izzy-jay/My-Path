@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Path</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<div class="ambient"></div>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" focusable="false"><path d="M7 25c0-7 11-4 11-11 0-4 3-7 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="7" cy="25" r="2.5" fill="currentColor"/><path d="M21 7h4v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>My Path</strong><small>Anti-Trap Tracker</small></div></div>
+    <nav id="navigation" aria-label="Main navigation"></nav>
+    <div class="local"><i></i> Local workspace</div>
+  </aside>
+  <main>
+    <div class="topbar"><div class="crumb">Workspace <span> / </span><b id="crumb">Overview</b></div>
+      <div class="top-actions"><span id="playerBadge" class="pill" aria-label="Player rank and experience">Novice · 0 XP</span><div class="ai-slots" aria-label="Local AI model slots"><button id="museSlot" type="button">Muse</button><button id="qwenSlot" type="button">Qwen</button></div><span id="clock"></span><button class="primary" id="quick">＋ New priority</button></div></div>
+    <div id="content" class="content" aria-live="polite"></div>
+  </main>
+</div>
+<dialog id="dialog"><form id="dialogForm"><div class="dialog-head"><h2 id="dialogTitle"></h2><button type="button" id="closeDialog" class="icon-btn" aria-label="Close">×</button></div>
+<div id="fields"></div><p class="error" id="formError"></p>
+<div class="dialog-actions"><button type="button" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script>window.GROWTH_API_TOKEN="__GROWTH_API_TOKEN__";</script>
+<script>
+window.addEventListener("error", e => {
+  const box=document.getElementById("content");
+  if(box) box.textContent="Interface error: "+(e.message||"Could not load the interface");
+});
+window.addEventListener("unhandledrejection", e => {
+  const box=document.getElementById("content");
+  if(box) box.textContent="Interface error: "+String(e.reason);
+});
+</script>
+<script src="/app.js"></script>
+<script src="/pdf_reader.js"></script>
+<script src="/study_import.js"></script>
+</body></html>
